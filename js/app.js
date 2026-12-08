@@ -169,12 +169,17 @@ function setupView(el) {
   el.innerHTML = `<div class="setup fade-in">
     ${ready() ? `<button type="button" class="gbtn glass rim sheen" data-act="back" aria-label="Back" style="margin-bottom:16px">${ic('back', 20, 2)}</button>` : ''}
     <h1 class="title">${ready() ? 'Settings' : 'Welcome to Dusk'}</h1><span class="serif" style="display:block">${status}</span>
-    <form class="panel glass rim sheen" data-form="setup">
+    ${!signed && s.clientId ? `<div class="panel glass rim sheen"><p class="hint" style="margin:0 0 14px;font-size:13.5px;color:#d8d3da">Sign in with the Google account you use for YouTube. Google will mention the app isn't verified yet. That's expected for a personal app, so choose Continue.</p>
+      <button type="button" class="btn solid lg" data-act="signin" style="width:100%;justify-content:center">Sign in with Google</button></div>` : ''}
+    <details class="panel glass rim sheen" ${s.clientId ? '' : 'open'} style="padding:12px 16px">
+      <summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--mist);padding:4px 0">Google client ID</summary>
+      <form data-form="setup" style="margin-top:10px">
       <div class="field"><label for="cid">Google OAuth client ID</label>
       <input id="cid" name="clientId" value="${esc(s.clientId)}" placeholder="1234…apps.googleusercontent.com" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url"></div>
-      <p class="hint">In Google Cloud, add <code>${esc(location.origin)}</code> as an authorized JavaScript origin and <code>${esc(auth.redirectUri())}</code> as an authorized redirect URI. The README walks through it in about five minutes.</p>
-      <button class="btn solid lg" type="submit" style="width:100%;justify-content:center;margin-top:16px">${signed ? 'Save' : 'Save and sign in with Google'}</button>
-    </form>
+      <p class="hint">In Google Cloud, add <code>${esc(location.origin)}</code> as an authorized JavaScript origin and <code>${esc(auth.redirectUri())}</code> as an authorized redirect URI.</p>
+      <button class="btn glass rim lg" type="submit" style="width:100%;justify-content:center;margin-top:14px">${signed ? 'Save' : 'Save and sign in'}</button>
+      </form>
+    </details>
     <div class="menu glass rim sheen" style="margin:18px 0 0">
       <button type="button" class="toggle" data-act="toggle-shorts" role="switch" aria-checked="${s.hideShorts}">Hide Shorts<span class="switch" aria-hidden="true"></span></button>
       <button type="button" class="toggle" data-act="toggle-demo" role="switch" aria-checked="${s.demo}">Try the demo<span class="switch" aria-hidden="true"></span></button>

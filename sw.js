@@ -1,6 +1,6 @@
 // Offline shell: the app opens instantly and updates itself in the background.
 // YouTube data and video always come from the network.
-const CACHE = 'dusk-v2';
+const CACHE = 'dusk-v3';
 const SHELL = ['./', 'index.html', 'css/app.css', 'js/app.js', 'js/api.js', 'js/auth.js', 'js/demo.js', 'js/player.js', 'js/store.js', 'js/ui.js', 'js/views.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

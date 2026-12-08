@@ -294,3 +294,4 @@ a.sec-count{padding:6px 0}
 .hdr .ring .av{font:600 24px var(--display)}
 .not-ready #dock{display:none}
 .resume .dur,.resume .prog,.cont .dur{display:none}
+details.panel summary::-webkit-details-marker{display:none}details.panel summary{list-style:none}
