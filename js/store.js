@@ -15,10 +15,13 @@ export const lite = v => v && ({
   views: v.views, live: v.live || '', short: !!v.short, scene: v.scene,
 });
 
+// This app's own Google OAuth client ID (public by design; it only works from natemal1231.github.io).
+const DEFAULT_CLIENT_ID = '646454842691-bvi2clj1jkth07nncoovarsmqj57643r.apps.googleusercontent.com';
+
 const dayKey = (d = new Date()) => d.toISOString().slice(0, 10);
 
 export const store = {
-  get settings() { return { clientId: '', hideShorts: true, region: 'US', demo: false, ...read('settings', {}) }; },
+  get settings() { return { clientId: DEFAULT_CLIENT_ID, hideShorts: true, region: 'US', demo: false, ...read('settings', {}) }; },
   patchSettings(p) { write('settings', { ...this.settings, ...p }); },
 
   get token() { return read('token', null); },

@@ -18,6 +18,8 @@ There are no feed ads. Ads inside videos still play, so creators get paid.
 
 ## Setup
 
+This copy is already set up: it lives at https://natemal1231.github.io/dusk/ and has its Google client ID built in (Google Cloud project `dusk-517105`). The steps below are only needed to set up a fresh copy.
+
 You need three things, all free: a Google account, somewhere to host these files (GitHub Pages), and about 10 minutes.
 
 ### 1. Host the app
